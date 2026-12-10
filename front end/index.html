@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextExtract | OCR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h2>🐳EchoText</h2>
+            <p>Extract accurate, noise-free text from blurry images and scanned PDFs using intelligent AI restoration.</p>
+
+        </header>   
+
+        <main class="upload-card">
+
+            <h1>Upload your document</h1>
+            <p class="subtitle">
+                Extract text from images and scanned PDF files.
+            </p>
+
+            <div class="drop-area" id="dropArea">
+
+                <div class="upload-icon">☁️</div>
+
+                <h3>Drag and drop your file here</h3>
+
+                <p>or</p>
+
+                <label for="fileInput" class="browse-btn">
+                    Browse Files
+                </label>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".png,.jpg,.jpeg,.pdf"
+                    hidden
+                >
+
+                <p class="file-info">
+                    Supported: PNG, JPG, JPEG, PDF
+                    <br>
+                    Maximum size: 10 MB
+                </p>
+
+            </div>
+
+            <div id="filePreview" class="file-preview hidden">
+
+                <div class="file-details">
+                    <span id="fileIcon">📄</span>
+
+                    <div>
+                        <h4 id="fileName"></h4>
+                        <p id="fileSize"></p>
+                    </div>
+
+                    <button id="removeFile">✕</button>
+                </div>
+
+                <div id="imagePreview"></div>
+
+            </div>
+
+            <button id="uploadBtn" class="upload-btn" disabled>
+                Extract Text
+            </button>
+            <button id="llmBtn" class="upload-btn" disabled>
+                Remove Noise
+            </button>
+
+            <div id="status"></div>
+
+            <div id="resultSection" class="hidden">
+                <div class="result-header">
+                    <h3>Extracted Text</h3>
+                    <button id="copyBtn" type="button" class=copy-btn aria-label="Copy Extracted Text to Clipboard" title="copy to Clipboard">
+                        <svg id="iconCopy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <svg id="iconCheck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" class="hidden">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <textarea id="resultText" readonly
+                    placeholder="Extracted text will appear here..."></textarea>
+            </div>
+
+        </main>
+
+        <footer>
+            © Projects under Text Analytics | Yuvan Shankar G | MIT Licensed 
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
